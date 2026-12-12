@@ -1,213 +1,180 @@
-Are the Campaigns Working?
+# Are the Campaigns Working?
 
-Evidence-Driven Campaign Budget Allocation Agent | HackerRank Orchestrate — December 2026
+### Evidence-Driven Campaign Budget Allocation Agent | HackerRank Orchestrate — December 2026
 
 A deterministic, evidence-first campaign budget allocation agent designed to evaluate campaign performance and make responsible funding decisions using historical evidence, performance metrics, and budget constraints.
 
-Project Overview
+---
 
-This project was developed for the HackerRank Orchestrate December 2026 challenge, Are the Campaigns Working?
+## 📌 Project Overview
+
+This project was developed for the **HackerRank Orchestrate December 2026** challenge, *Are the Campaigns Working?*
 
 The agent processes campaign-related requests, evaluates available evidence, and generates structured budget allocation recommendations. Its decision-making process prioritizes verified performance data, eligibility rules, and spending limits rather than relying on assumptions.
 
-Key Features
+## ✨ Key Features
 
-Evidence-based decisions: Uses historical campaign data and the as_of timestamp as the evidence cutoff.
+- **Evidence-based decisions:** Uses historical campaign data and the `as_of` timestamp as the evidence cutoff.
+- **Campaign and ad matching:** Connects eligible case scopes with campaign advertisements and delivery IDs.
+- **Metric validation:** Evaluates primary performance metrics and secondary guardrails.
+- **Evidence status handling:** Distinguishes confirmed, pending, and partial-window evidence.
+- **Budget control:** Enforces scope ceilings and ad-specific spending limits.
+- **Comparison support:** Incorporates available comparison and creative evidence into recommendations.
+- **Structured output:** Generates the required CSV output and evaluation reports.
+- **Deterministic execution:** Produces consistent decisions for a fixed input dataset.
 
-Campaign and ad matching: Connects eligible case scopes with campaign advertisements and delivery IDs.
-
-Metric validation: Evaluates primary performance metrics and secondary guardrails.
-
-Evidence status handling: Distinguishes confirmed, pending, and partial-window evidence.
-
-Budget control: Enforces scope ceilings and ad-specific spending limits.
-
-Comparison support: Incorporates available comparison and creative evidence into recommendations.
-
-Structured output: Generates the required CSV output and evaluation reports.
-
-Deterministic execution: Produces consistent decisions for a fixed input dataset.
-
-Decision Policy
+## ⚙️ Decision Policy
 
 The agent follows a structured decision process:
 
-Uses as_of as the historical evidence cutoff.
+1. Uses `as_of` as the historical evidence cutoff.
+2. Identifies eligible campaign scopes.
+3. Matches eligible scopes with campaign ads and their delivery IDs.
+4. Evaluates exact-event outcome reports without incorrectly summing successive snapshots.
+5. Classifies evidence as confirmed, pending, or partial-window.
+6. Requires confirmed positive primary evidence and a passing secondary guardrail before allocating funds.
+7. Enforces scope ceilings and ad/scope-specific spending limits.
+8. Includes available comparison and creative evidence in its recommendations.
 
-Identifies eligible campaign scopes.
+## 📊 Evaluation Results
 
-Matches eligible scopes with campaign ads and their delivery IDs.
+The solution was evaluated against **500 scored requests**.
 
-Evaluates exact-event outcome reports without incorrectly summing successive snapshots.
+| Evaluation Metric | Result |
+|---|---:|
+| Scored requests | 500 |
+| Output rows | 500 |
+| Cases passing deterministic checks | 500 |
+| Cases failing deterministic checks | 0 |
+| Requests processed | 500 |
+| Cases with allocations | 64 |
+| Cases with no allocations | 436 |
 
-Classifies evidence as confirmed, pending, or partial-window.
-
-Requires confirmed positive primary evidence and a passing secondary guardrail before allocating funds.
-
-Enforces scope ceilings and ad/scope-specific spending limits.
-
-Includes available comparison and creative evidence in its recommendations.
-
-Evaluation Results
-
-The solution was evaluated against 500 scored requests.
-
-Evaluation Metric
-
-Result
-
-Scored requests
-
-500
-
-Output rows
-
-500
-
-Cases passing deterministic checks
-
-500
-
-Cases failing deterministic checks
-
-0
-
-Requests processed
-
-500
-
-Cases with allocations
-
-64
-
-Cases with no allocations
-
-436
-
-Deterministic validation: 500/500 cases passed.
+**Deterministic validation: 500/500 cases passed.**
 
 These results demonstrate that the generated output satisfied the evaluator's deterministic checks. They do not, by themselves, establish that every allocation is strategically optimal.
 
-Evaluation Screenshot
+### Evaluation Screenshot
 
+![Evaluation Results](screenshots/evaluation-results.png)
 
-
-Model Usage and Cost
+## 💻 Model Usage and Cost
 
 The agent uses a deterministic decision engine implemented with Python's standard library.
 
-Usage Metric
-
-Result
-
-Model calls
-
-0
-
-Total tokens
-
-0
-
-Estimated model cost
-
-$0.00
-
-Average tokens per request
-
-0.00
+| Usage Metric | Result |
+|---|---:|
+| Model calls | 0 |
+| Total tokens | 0 |
+| Estimated model cost | $0.00 |
+| Average tokens per request | 0.00 |
 
 No external model provider or LLM API is required.
 
-Model Usage Screenshot
+### Model Usage Screenshot
 
+![Model Usage Report](screenshots/model-usage.png)
 
+## 🛠️ Technology Stack
 
-Technology Stack
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Libraries | Python Standard Library |
+| Input/Output | CSV and JSON |
+| Version Control | Git |
+| Repository Hosting | GitHub |
 
-Language: Python
+## 📁 Project Structure
 
-Libraries: Python Standard Library
-
-Input/Output: CSV and JSON
-
-Version Control: Git and GitHub
-
-Project Structure
-
+```text
 orchestrate-campaign-optimization-agent/
+│
 ├── main.py
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
+│
 ├── evaluation/
 │   ├── __init__.py
 │   ├── agent_traces.jsonl
 │   ├── evaluate_output.py
 │   ├── evaluation.md
 │   └── usage_report.md
+│
 └── screenshots/
     ├── evaluation-results.png
     └── model-usage.png
+```
 
-How to Run
+## 🚀 How to Run
 
-Prerequisites
+### Prerequisites
 
-Python 3.x
-
-Supplied challenge dataset
+- Python 3.x
+- Supplied challenge dataset
 
 No external Python packages are required.
 
-1. Clone the Repository
+### 1. Clone the Repository
 
+```bash
 git clone https://github.com/Anirudh-180707/orchestrate-campaign-optimization-agent.git
 cd orchestrate-campaign-optimization-agent
+```
 
-2. Add the Dataset
+### 2. Add the Dataset
 
-Place the supplied challenge dataset inside a folder named dataset/, alongside main.py.
+Place the supplied challenge dataset inside a folder named `dataset/`, alongside `main.py`.
 
-3. Execute the Agent
+### 3. Execute the Agent
 
+```bash
 python main.py
+```
 
-The agent generates output.csv along with the evaluation reports and agent traces.
+The agent generates `output.csv` along with the evaluation reports and agent traces.
 
-4. Run the Evaluator
+### 4. Run the Evaluator
 
+```bash
 python evaluation/evaluate_output.py
+```
 
-The evaluator checks output structure, case coverage, budget arithmetic, eligible scopes, campaign membership, spending limits, metrics, comparisons, and evidence references.
+The evaluator checks:
 
-Dependencies and Model Usage
+- Output structure and case coverage
+- Budget arithmetic
+- Eligible scopes and campaign membership
+- Spending limits
+- Metrics and comparisons
+- Evidence references
+
+## 📦 Dependencies and Model Usage
 
 This project uses only the Python standard library.
 
-No external Python packages.
-
-No external model providers.
-
-No model API calls.
-
-No token consumption.
-
-No model-related execution costs.
+- No external Python packages.
+- No external model providers.
+- No model API calls.
+- No token consumption.
+- No model-related execution costs.
 
 The decision engine is deterministic for a fixed dataset.
 
-Project Objective
+## 🎯 Project Objective
 
 The objective is to make campaign budget allocation more accountable by connecting funding decisions to measurable evidence, eligibility requirements, performance indicators, and spending constraints.
 
 The project demonstrates how a rule-based, evidence-first agent can process a large set of campaign requests while maintaining structured and verifiable outputs.
 
-Author
+## 👨‍💻 Author
 
-Anirudh L.
+**Anirudh L.**
 
-GitHub: Anirudh-180707
+- **GitHub Profile:** [Anirudh-180707](https://github.com/Anirudh-180707)
+- **Project Repository:** [orchestrate-campaign-optimization-agent](https://github.com/Anirudh-180707/orchestrate-campaign-optimization-agent)
 
-Repository: orchestrate-campaign-optimization-agent
+---
 
-Developed as part of the HackerRank Orchestrate December 2026 challenge.
+*Developed as part of the HackerRank Orchestrate December 2026 challenge.*
