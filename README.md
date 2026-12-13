@@ -4,13 +4,13 @@
 
 A deterministic, evidence-first campaign budget allocation agent designed to evaluate campaign performance and make responsible funding decisions using historical evidence, performance metrics, and budget constraints.
 
----
-
 ## 📌 Project Overview
 
 This project was developed for the **HackerRank Orchestrate December 2026** challenge, *Are the Campaigns Working?*
 
-The agent processes campaign-related requests, evaluates available evidence, and generates structured budget allocation recommendations. Its decision-making process prioritizes verified performance data, eligibility rules, and spending limits rather than relying on assumptions.
+The agent processes campaign-related requests, evaluates available evidence, and generates structured budget allocation recommendations. Its decision-making prioritizes verified performance data, eligibility rules, and spending limits rather than relying on assumptions.
+
+This repository contains the runnable project, original challenge code, evaluation resources, agent traces, and official challenge documentation.
 
 ## ✨ Key Features
 
@@ -95,6 +95,21 @@ orchestrate-campaign-optimization-agent/
 ├── requirements.txt
 ├── .gitignore
 │
+├── AGENTS.md
+├── SUBMISSION.md
+├── problem_statement.md
+│
+├── code/
+│   ├── main.py
+│   ├── README.md
+│   ├── requirements.txt
+│   └── evaluation/
+│       ├── __init__.py
+│       ├── agent_traces.jsonl
+│       ├── evaluate_output.py
+│       ├── evaluation.md
+│       └── usage_report.md
+│
 ├── evaluation/
 │   ├── __init__.py
 │   ├── agent_traces.jsonl
@@ -102,10 +117,15 @@ orchestrate-campaign-optimization-agent/
 │   ├── evaluation.md
 │   └── usage_report.md
 │
+├── examples/
+│   └── sample_output.csv
+│
 └── screenshots/
     ├── evaluation-results.png
     └── model-usage.png
 ```
+
+The root-level implementation provides a convenient way to run the project. The `code/` directory preserves the original challenge code and its associated evaluation resources.
 
 ## 🚀 How to Run
 
@@ -125,7 +145,7 @@ cd orchestrate-campaign-optimization-agent
 
 ### 2. Add the Dataset
 
-Place the supplied challenge dataset inside a folder named `dataset/`, alongside `main.py`.
+Place the supplied challenge dataset inside a folder named `dataset/`, alongside the root-level `main.py`.
 
 ### 3. Execute the Agent
 
@@ -133,7 +153,7 @@ Place the supplied challenge dataset inside a folder named `dataset/`, alongside
 python main.py
 ```
 
-The agent generates `output.csv` along with the evaluation reports and agent traces.
+The agent generates the required output according to its configured input and execution workflow.
 
 ### 4. Run the Evaluator
 
@@ -150,17 +170,18 @@ The evaluator checks:
 - Metrics and comparisons
 - Evidence references
 
-## 📦 Dependencies and Model Usage
+## 📦 Challenge Documentation and Resources
 
-This project uses only the Python standard library.
+The repository includes the original challenge-related resources:
 
-- No external Python packages.
-- No external model providers.
-- No model API calls.
-- No token consumption.
-- No model-related execution costs.
+- `AGENTS.md` — Agent instructions.
+- `SUBMISSION.md` — Submission guidance.
+- `problem_statement.md` — Challenge problem statement.
+- `code/` — Original challenge implementation and evaluation resources.
+- `evaluation/` — Evaluation reports, usage report, and agent traces.
+- `examples/sample_output.csv` — Example generated output.
 
-The decision engine is deterministic for a fixed dataset.
+These resources provide additional context about the challenge, implementation, and evaluation.
 
 ## 🎯 Project Objective
 
