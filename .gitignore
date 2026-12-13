@@ -2,13 +2,21 @@
 venv/
 __pycache__/
 *.py[cod]
+
 .env
 .env.*
 !.env.example
+
 dataset/
 *.sqlite
 *.db
 output.csv
+
 *.zip
+
 .DS_Store
 Thumbs.db
+
+# Keep evaluation traces tracked
+!evaluation/agent_traces.jsonl
+!code/evaluation/agent_traces.jsonl
