@@ -1,4 +1,4 @@
-# Are the Campaigns Working?
+﻿# Are the Campaigns Working?
 
 ### Evidence-Driven Campaign Budget Allocation Agent | HackerRank Orchestrate — December 2026
 
@@ -150,7 +150,7 @@ Place the supplied challenge dataset inside a folder named `dataset/`, alongside
 ### 3. Execute the Agent
 
 ```bash
-python main.py
+python .\code\main.py
 ```
 
 The agent generates the required output according to its configured input and execution workflow.
@@ -158,7 +158,7 @@ The agent generates the required output according to its configured input and ex
 ### 4. Run the Evaluator
 
 ```bash
-python evaluation/evaluate_output.py
+python .\code\evaluation\evaluate_output.py
 ```
 
 The evaluator checks:

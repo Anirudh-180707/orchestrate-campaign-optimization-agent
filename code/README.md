@@ -1,14 +1,14 @@
-# Are the Campaigns Working? — December 2026
+﻿# Are the Campaigns Working? â€” December 2026
 
 A deterministic, evidence-first campaign budget agent for the HackerRank Orchestrate challenge.
 
 ## Run
 
-Place the supplied challenge dataset in a `dataset/` folder alongside `main.py`.
+Place the supplied challenge dataset in a `dataset/` folder in the repository root, alongside the `code/` folder.
 
 Run from the extracted solution directory:
 
-    python .\main.py
+    python .\code\main.py
 
 This generates output.csv and the evaluation reports and agent traces.
 
